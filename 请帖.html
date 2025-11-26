@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>七十华诞 · 寿宴邀请</title>
+    <style>
+        /* --- 全局样式 --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimSun", serif;
+            background-color: #2b0a0a; /* 深红背景 */
+            color: #333;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 移动端容器，限制最大宽度 */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background-image: linear-gradient(180deg, #d93636 0%, #a81b1b 100%);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            padding-bottom: 50px;
+        }
+
+        /* 装饰纹理 */
+        .pattern-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#ffd700 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* --- 音乐按钮 --- */
+        .music-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #ffd700;
+            border-radius: 50%;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spin 4s linear infinite;
+            cursor: pointer;
+        }
+        .music-btn::after {
+            content: '🎵';
+            font-size: 14px;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .paused { animation-play-state: paused; opacity: 0.5; }
+
+        /* --- 版块通用 --- */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 40px 20px;
+            text-align: center;
+            opacity: 0; /* 初始隐藏，用于动画 */
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+        
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 金色文字通用 */
+        .gold-text {
+            color: #ffd700;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* --- 封面 --- */
+        .cover {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 5px solid #ffd700;
+        }
+
+        .shou-icon {
+            font-size: 80px;
+            background: #ffd700;
+            width: 120px;
+            height: 120px;
+            line-height: 120px;
+            border-radius: 50%;
+            color: #a81b1b;
+            font-weight: bold;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px #ffd700;
+            font-family: "LiSu", serif;
+        }
+
+        .main-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+            letter-spacing: 5px;
+        }
+
+        .sub-title {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        .name-highlight {
+            font-size: 2rem;
+            font-weight: bold;
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 5px;
+            margin: 0 10px;
+            display: inline-block;
+        }
+
+        /* --- 邀请函正文 --- */
+        .content-box {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 30px 20px;
+            margin: 20px;
+            border: 2px solid #ffd700;
+            color: #5d0e0e;
+        }
+
+        .poem {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            line-height: 2;
+        }
+
+        .invitation-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            text-align: left;
+            text-indent: 2em;
+        }
+
+        /* --- 时间地点 --- */
+        .info-section {
+            color: #fff;
+        }
+        
+        .info-item {
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+        
+        .icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* --- 按钮 --- */
+        .map-btn, .rsvp-btn {
+            display: inline-block;
+            background: #ffd700;
+            color: #a81b1b;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .map-btn:active, .rsvp-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* --- 底部 --- */
+        footer {
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+            padding: 20px;
+        }
+
+        /* 动画元素 - 祥云/花纹 */
+        .decoration {
+            width: 100px;
+            height: auto;
+            position: absolute;
+            opacity: 0.3;
+        }
+        .top-left { top: 10px; left: 10px; transform: rotate(180deg); }
+        .bottom-right { bottom: 10px; right: 10px; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="pattern-overlay"></div>
+    
+    <!-- 音乐控制按钮 (点击暂停/播放) -->
+    <div class="music-btn" id="musicBtn" onclick="toggleMusic()"></div>
+    
+    <!-- 隐形音频播放器 (请替换src为您的mp3链接) -->
+    <!-- 由于浏览器自动播放限制，需要用户点击页面后才能播放 -->
+    <audio id="bgMusic" loop>
+        <source src="https://music.163.com/song/media/outer/url?id=486196235.mp3" type="audio/mpeg">
+        您的浏览器不支持音频播放。
+    </audio>
+
+    <!-- 封面页 -->
+    <section class="cover visible">
+        <div class="shou-icon">寿</div>
+        <h1 class="main-title gold-text">七十华诞</h1>
+        <p class="sub-title">诚挚邀请您参加</p>
+        <div class="gold-text">
+            <span class="name-highlight">xxx</span><br>
+            <span style="font-size: 1.2rem; margin-top:10px; display:block;">先生/女士 生日寿宴</span>
+        </div>
+        <div style="margin-top: 50px; font-size: 2rem; animation: bounce 2s infinite;">
+            ⌄
+        </div>
+    </section>
+
+    <!-- 邀请词 -->
+    <section>
+        <div class="content-box">
+            <div class="poem">
+                福如东海长流水<br>
+                寿比南山不老松
+            </div>
+            <p class="invitation-text">
+                光阴荏苒，岁月如歌。不知不觉中，父亲/母亲/我 <b>xxx</b> 迎来了七十岁生日。
+            </p>
+            <p class="invitation-text">
+                七十年的风雨历程，七十年的酸甜苦辣。在这个值得纪念的日子里，备下薄酒，诚挚邀请亲朋好友相聚一堂，共叙情谊，同享天伦之乐。
+            </p>
+            <p class="invitation-text" style="text-align: right; margin-top: 20px;">
+                <b>xxx 全家 敬邀</b>
+            </p>
+        </div>
+    </section>
+
+    <!-- 详细信息 -->
+    <section class="info-section">
+        <h2 class="gold-text" style="margin-bottom: 30px;">—— 宴会详情 ——</h2>
+        
+        <div class="info-item">
+            <span class="icon">📅</span>
+            <h3>时间</h3>
+            <p>2024年12月12日 (农历冬月十二)</p>
+            <p>中午 12:00 入席</p>
+        </div>
+
+        <div class="info-item">
+            <span class="icon">📍</span>
+            <h3>地点</h3>
+            <p>xxxx 大酒店 宴会厅</p>
+            <p style="font-size: 0.9rem; opacity: 0.8;">地址：xx省xx市xx区xx路xx号</p>
+            
+            <!-- 地图按钮：请将href中的地址换成实际导航链接 -->
+            <a href="https://map.baidu.com/search/xxxx" target="_blank" class="map-btn">查看地图导航</a>
+        </div>
+    </section>
+
+    <!-- 报名/联系 -->
+    <section style="margin-bottom: 40px;">
+        <div class="content-box">
+            <h3 style="margin-bottom: 15px; color: #a81b1b;">欢迎您的光临</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 20px;">您的到来是我们最大的荣幸！</p>
+            
+            <!-- 这里可以放电话链接 -->
+            <a href="tel:13800000000" class="rsvp-btn">📞 联系我们 / 确认出席</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 七十寿宴邀请函</p>
+    </footer>
+
+</div>
+
+<script>
+    // 简单的滚动动画逻辑
+    document.addEventListener("DOMContentLoaded", function() {
+        const sections = document.querySelectorAll("section");
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(sec => observer.observe(sec));
+    });
+
+    // 音乐播放逻辑
+    const musicBtn = document.getElementById('musicBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    let isPlaying = false;
+
+    function toggleMusic() {
+        if (isPlaying) {
+            bgMusic.pause();
+            musicBtn.classList.add('paused');
+        } else {
+            bgMusic.play();
+            musicBtn.classList.remove('paused');
+        }
+        isPlaying = !isPlaying;
+    }
+
+    // 尝试自动播放（现代浏览器通常会拦截，需用户交互）
+    window.addEventListener('click', function() {
+        if(!isPlaying){
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicBtn.classList.remove('paused');
+            }).catch(e => console.log("Auto-play prevented"));
+        }
+    }, { once: true });
+</script>
+
+</body>
+</html>
